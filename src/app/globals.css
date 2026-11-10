@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+.markdown-lite .heading {
+  font-weight: 700;
+  margin-top: 0.5rem;
+  margin-bottom: 0.35rem;
+  color: inherit;
+}
+.markdown-lite .paragraph {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+.markdown-lite .list {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+.markdown-lite ul.list {
+  list-style-type: disc;
+}
+.markdown-lite ol.list {
+  list-style-type: decimal;
+}
+.markdown-lite code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+}
