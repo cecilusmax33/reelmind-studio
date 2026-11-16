@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/cecilusmax33/cecilusmax33/main/assets/logos/reelmind-studio-logo.png" alt="reelmind-studio logo" width="220"></p>
+
 # ReelMind Studio — AI Video Editing Suite
 
 The AI-powered platform for video creators. ReelMind Studio pairs five specialist AI agents, a searchable document library, and a members portal so editors — from first cut to color grade — always have an expert on call.
