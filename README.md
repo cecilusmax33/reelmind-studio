@@ -71,6 +71,56 @@ src/
   lib/          # ai (retrieval + replies), auth, coverage, knowledge, markdown
 ```
 
+## Visual overview
+
+### Project layout
+
+```mermaid
+flowchart TD
+    U["User - browser"] --> APP["Next.js app - App Router"]
+    APP --> AUTH["Auth - signup and login, DB sessions"]
+    APP --> AGENTS["5 specialist AI agents"]
+    APP --> DOCS["Documents - upload and PDF parsing"]
+    APP --> SCRIPT["Script coverage"]
+    AGENTS --> ENGINE{"OPENAI_API_KEY set?"}
+    ENGINE -->|Yes| OAI["OpenAI model"]
+    ENGINE -->|No| LOCAL["Built-in local expert engine"]
+    DOCS --> SEARCH["Full-text document search grounding agent chat"]
+    APP --> DB[("Postgres - Drizzle ORM")]
+    AUTH --> DB
+    DOCS --> DB
+```
+
+### Mindmap
+
+```mermaid
+mindmap
+  root((ReelMind Studio))
+    AI agents
+      Specialist agent chat
+      Document-grounded answers
+      Local expert fallback
+    Documents
+      Upload
+      PDF parsing
+      Full-text search
+    Script coverage
+      Analysis and feedback
+    Accounts
+      Signup and login
+      Free tier
+      Studio Pro tier
+    Stack
+      Next.js and React
+      Postgres and Drizzle
+      Tailwind
+```
+
+### Screenshots and artwork
+
+No UI screenshots are stored in this repository yet. The project logo above is the brand artwork in use. Capture list for a future gallery: agent chat with a document open, the document library, and a script-coverage report - screenshots are binary files, so they are added by direct upload to a `docs/screenshots/` folder.
+
+
 ## Notes
 
 - No lockfile was included in the original export — the first `npm install` will generate `package-lock.json`; commit that file.
