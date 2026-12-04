@@ -123,5 +123,6 @@ No UI screenshots are stored in this repository yet. The project logo above is t
 
 ## Notes
 
-- No lockfile was included in the original export — the first `npm install` will generate `package-lock.json`; commit that file.
+- No lockfile was included in the original export; a `package-lock.json` has since been generated and committed — keep it committed so dependency versions stay pinned.
 - Never commit `.env` or real credentials. Use `.env.example` as the template.
+- **Security update (December 3, 2026):** Dependabot flagged three dependencies. Next.js was bumped 16.2.6 → 16.2.11 and postcss 8.5.8 → 8.5.10 (commit `00421b4d`). sharp — a transitive dependency of Next.js that was pinned at 0.34.5, inside the range hit by the libvips / librsvg advisories (fixed in sharp 0.35.5+) — is now forced to 0.35.6 via the `overrides` field in `package.json`, since Next.js's own range (`^0.34.5`) cannot reach the fixed line. Verified with a clean `npm install`: a single sharp 0.35.6 in the tree and the library loads normally.
