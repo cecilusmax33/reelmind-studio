@@ -25,7 +25,15 @@ export default function CrossPromoFooter() {
   return (
     <footer className="border-t border-white/10 bg-slate-950">
       <div className="mx-auto max-w-7xl px-6 py-12">
-        <h2 className="text-center text-sm font-semibold uppercase tracking-widest text-fuchsia-300">
+        <h2 className="flex items-center justify-center gap-2.5 text-center text-sm font-semibold uppercase tracking-widest text-fuchsia-300">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/catalyst-vector-icon.webp"
+            alt=""
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-md"
+          />
           More from Catalyst Vector AIA
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
