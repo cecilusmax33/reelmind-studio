@@ -3,6 +3,8 @@ import { db } from "@/db";
 import { coverageReports } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { generateScriptCoverage } from "@/lib/coverage";
+import { gateAiRequest, gateBlockResponse, refundCredit } from "@/lib/credits";
+import type { NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +22,7 @@ export async function GET() {
   return Response.json({ reports: rows });
 }
 
-export async function POST(request: Request) {
+async function handlePost(request: Request) {
   const user = await getCurrentUser();
   if (!user) return Response.json({ error: "Sign in required." }, { status: 401 });
   if (user.maxTier < 1) {
@@ -57,4 +59,23 @@ export async function POST(request: Request) {
     .returning();
 
   return Response.json({ report: saved });
+}
+
+// AI action: 1 credit per script coverage report. Spent up front, refunded
+// on any failure so a failed call never consumes a paid credit.
+export async function POST(request: NextRequest) {
+  const gate = await gateAiRequest(request);
+  const blocked = gateBlockResponse(gate);
+  if (blocked) return blocked;
+  try {
+    const res = await handlePost(request);
+    if (gate.status === "charged" && res.status >= 400) {
+      await refundCredit(gate.keyHash);
+    }
+    return res;
+  } catch (err) {
+    if (gate.status === "charged") await refundCredit(gate.keyHash);
+    console.error("Coverage error:", err instanceof Error ? err.message : "unknown");
+    return Response.json({ error: "Something went wrong." }, { status: 500 });
+  }
 }

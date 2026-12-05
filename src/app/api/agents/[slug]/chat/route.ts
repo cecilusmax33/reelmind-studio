@@ -4,6 +4,8 @@ import { agents, conversations, documents, messages } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { generateAgentReply, type ChatMessage } from "@/lib/ai";
 import { ensureSeeded } from "@/db/seed";
+import { gateAiRequest, gateBlockResponse, refundCredit } from "@/lib/credits";
+import type { NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +39,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   return Response.json({ conversationId: convoRows[0].id, messages: history });
 }
 
-export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+async function handlePost(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   await ensureSeeded();
   const { slug } = await params;
   const user = await getCurrentUser();
@@ -121,4 +123,24 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
     .returning();
 
   return Response.json({ conversationId, message: assistantMessage });
+}
+
+// AI action: 1 credit per agent reply. The credit is spent up front and
+// refunded if the request fails for any reason (auth, tier, validation,
+// or an AI/server error), so a failed call never consumes a paid credit.
+export async function POST(request: NextRequest, ctx: { params: Promise<{ slug: string }> }) {
+  const gate = await gateAiRequest(request);
+  const blocked = gateBlockResponse(gate);
+  if (blocked) return blocked;
+  try {
+    const res = await handlePost(request, ctx);
+    if (gate.status === "charged" && res.status >= 400) {
+      await refundCredit(gate.keyHash);
+    }
+    return res;
+  } catch (err) {
+    if (gate.status === "charged") await refundCredit(gate.keyHash);
+    console.error("Agent chat error:", err instanceof Error ? err.message : "unknown");
+    return Response.json({ error: "Something went wrong." }, { status: 500 });
+  }
 }

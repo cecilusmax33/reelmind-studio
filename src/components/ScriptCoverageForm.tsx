@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { renderLiteMarkdown } from "@/lib/markdown";
+import { licenseKeyHeaders, notifyBalanceChanged, isCreditsRequired } from "@/components/LicenseKeyBar";
 
 export default function ScriptCoverageForm() {
   const [title, setTitle] = useState("");
@@ -18,13 +19,18 @@ export default function ScriptCoverageForm() {
     setReport(null);
     const res = await fetch("/api/coverage", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...licenseKeyHeaders() },
       body: JSON.stringify({ title, logline, scriptText }),
     });
     const data = await res.json();
     setLoading(false);
+    notifyBalanceChanged();
     if (!res.ok) {
-      setError(data.error ?? "Something went wrong.");
+      setError(
+        isCreditsRequired(data)
+          ? "You're out of AI credits — add your license key above or buy a credit pack at /buy."
+          : (data.error ?? "Something went wrong."),
+      );
       return;
     }
     setReport(data.report.report);

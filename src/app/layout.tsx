@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import LicenseKeyBar from "@/components/LicenseKeyBar";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSeeded } from "@/db/seed";
 
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             user ? { id: user.id, name: user.name, email: user.email, maxTier: user.maxTier } : null
           }
         />
+        <LicenseKeyBar />
         {children}
       </body>
     </html>
