@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import LicenseKeyBar from "@/components/LicenseKeyBar";
+import CrossPromoFooter from "@/components/CrossPromoFooter";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSeeded } from "@/db/seed";
 
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
         <LicenseKeyBar />
         {children}
+        <CrossPromoFooter />
       </body>
     </html>
   );
