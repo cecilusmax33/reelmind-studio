@@ -19,6 +19,11 @@ const SIBLINGS = [
     tagline: "Free gamified cybersecurity training",
     href: "https://aegis-terminal-pied.vercel.app",
   },
+  {
+    name: "AST Forge",
+    tagline: "AI UI component generator",
+    href: "https://execode-1.vercel.app",
+  },
 ] as const;
 
 export default function CrossPromoFooter() {
@@ -36,7 +41,7 @@ export default function CrossPromoFooter() {
           />
           More from Catalyst Vector AIA
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {SIBLINGS.map((sibling) => (
             <a
               key={sibling.href}
