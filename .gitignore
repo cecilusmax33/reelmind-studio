@@ -41,3 +41,4 @@ next-env.d.ts
 # muse github snapshot sync records
 *.muse-github-snapshot-sync.json
 *.muse-github-snapshot-sync.json.tmp-*
+.env*

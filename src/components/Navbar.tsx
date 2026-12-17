@@ -46,6 +46,9 @@ export default function Navbar({ user }: { user: NavUser }) {
           <Link href="/portal" className="transition hover:text-white">
             Member Portal
           </Link>
+          <Link href="/buy" className="font-semibold text-fuchsia-300 transition hover:text-fuchsia-200">
+            Buy Credits
+          </Link>
         </div>
 
         <div className="flex items-center gap-3">
