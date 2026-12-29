@@ -60,6 +60,11 @@ export default function CrossPromoFooter() {
           ))}
         </div>
       </div>
-    </footer>
+            <nav aria-label="Legal" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs">
+          <a href="https://catalystvector-bio.vercel.app/terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+          <a href="https://catalystvector-bio.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+          <a href="https://catalystvector-bio.vercel.app/refunds.html" target="_blank" rel="noopener noreferrer">Refund Policy</a>
+        </nav>
+      </footer>
   );
 }
