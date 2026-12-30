@@ -108,7 +108,7 @@ async function handlePost(request: Request, { params }: { params: Promise<{ slug
     if (documentIds.length === 0) documentIds = null;
   }
 
-  const { reply } = await generateAgentReply({
+  const { reply, provider } = await generateAgentReply({
     agentName: agent.name,
     icon: agent.icon,
     systemPrompt: agent.systemPrompt,
@@ -122,7 +122,7 @@ async function handlePost(request: Request, { params }: { params: Promise<{ slug
     .values({ conversationId, role: "assistant", content: reply })
     .returning();
 
-  return Response.json({ conversationId, message: assistantMessage });
+  return Response.json({ conversationId, message: assistantMessage, provider });
 }
 
 // AI action: 1 credit per agent reply. The credit is spent up front and

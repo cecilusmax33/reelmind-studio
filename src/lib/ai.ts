@@ -54,23 +54,30 @@ function truncate(text: string, max: number) {
   return `${text.slice(0, max)}…`;
 }
 
-async function callOpenAI(
+/**
+ * Provider swap (Cecil, 2026-12-30): use Groq instead of OpenAI (zero-spend).
+ * Groq is OpenAI-compatible: https://api.groq.com/openai/v1, key from
+ * GROQ_API_KEY env only, model GROQ_MODEL (default openai/gpt-oss-120b).
+ * No key / call failure returns null and the caller falls back to the local
+ * expert engine — never fake generation.
+ */
+async function callGroq(
   systemPrompt: string,
   history: ChatMessage[],
   userMessage: string,
 ): Promise<string | null> {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return null;
 
   try {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         temperature: 0.6,
         messages: [
           { role: "system", content: systemPrompt },
@@ -139,7 +146,7 @@ export async function generateAgentReply(params: {
   history: ChatMessage[];
   userMessage: string;
   documentIds: number[] | null;
-}): Promise<{ reply: string; chunks: RetrievedChunk[] }> {
+}): Promise<{ reply: string; chunks: RetrievedChunk[]; provider: string }> {
   const { agentName, icon, systemPrompt, history, userMessage, documentIds } = params;
 
   const rawChunks = await retrieveRelevantChunks(userMessage, documentIds, 8);
@@ -158,13 +165,14 @@ export async function generateAgentReply(params: {
 
   const fullSystemPrompt = `${systemPrompt}${contextBlock}`;
 
-  const llmReply = await callOpenAI(fullSystemPrompt, history, userMessage);
+  const llmReply = await callGroq(fullSystemPrompt, history, userMessage);
   if (llmReply) {
-    return { reply: llmReply, chunks };
+    return { reply: llmReply, chunks, provider: "groq" };
   }
 
   return {
     reply: localExpertReply({ agentName, icon, userMessage, chunks }),
     chunks,
+    provider: process.env.GROQ_API_KEY ? "local-fallback" : "waiting_for_key",
   };
 }
