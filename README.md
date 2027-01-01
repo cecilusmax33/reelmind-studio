@@ -120,6 +120,14 @@ mindmap
 
 No UI screenshots are stored in this repository yet. The project logo above is the brand artwork in use. Capture list for a future gallery: agent chat with a document open, the document library, and a script-coverage report - screenshots are binary files, so they are added by direct upload to a `docs/screenshots/` folder.
 
+## Recent changes
+
+### 2027-01-01 — PostCSS bump, Next.js already current
+
+- **PostCSS 8.5.10 → 8.5.35** (Dependabot PR #2, applied directly; it supersedes PR #1's 8.5.34 proposal — PR #1 was closed unmerged on Dec 31, 2026 after the Next.js part was handled another way).
+- **Next.js is already at 16.5.3** — Cecil bumped it himself on Dec 30–31, 2026 (16.2.11 → 16.3.3 → 16.5.3, the Dec 15 security release), which already covers PR #1's 16.4.5 target and the Critical CVEs behind it. No Next.js change in this update.
+- **sharp stays at 0.35.6, single copy.** Next.js 16.5.3 itself requires `sharp ^0.35.6`, and the `overrides` field forcing sharp 0.35.6 (added Dec 3, 2026) is restored in `package.json` as belt-and-braces. Verified with a clean install: sharp 0.35.6 loads, libvips 8.18.8.
+- **Known gaps:** the production build is still unverified without a live Postgres — the root layout runs `ensureSeeded()` on every render, so `next build` fails with no database. A Neon signup happened Dec 10, 2026, but whether it is connected to this project is unconfirmed; the build stays unverified until a `DATABASE_URL` is set. `eslint-config-next` is still 16.2.11 (not covered by this patch). Dependabot PR #2 proposes the same PostCSS 8.5.35 bump now applied directly, so it should close itself once it sees the new lockfile.
 
 ## Notes
 
