@@ -122,6 +122,13 @@ No UI screenshots are stored in this repository yet. The project logo above is t
 
 ## Recent changes
 
+### 2027-01-01 — eslint-config-next bump to match Next.js
+
+- **eslint-config-next 16.2.11 → 16.5.3** (manual catch-up; no Dependabot PR covered it). It now matches Next.js 16.5.3, which Cecil bumped Dec 30–31, 2026. The lockfile also picks up the matching `@next/eslint-plugin-next` 16.5.3 and its new nested dependencies.
+- **sharp stays at 0.35.6, single copy** — the `overrides` pin restored this morning is untouched, and a clean `npm ci` installs sharp 0.35.6.
+- **Current status:** this closes the last open item from this morning's note — eslint-config-next is no longer behind. The production build is still unverified without a live Postgres (see below).
+- **What's next:** confirm the Neon database connection for this project so `next build` can be verified; Dependabot PR #2 should close itself once it sees the new lockfile.
+
 ### 2027-01-01 — PostCSS bump, Next.js already current
 
 - **PostCSS 8.5.10 → 8.5.35** (Dependabot PR #2, applied directly; it supersedes PR #1's 8.5.34 proposal — PR #1 was closed unmerged on Dec 31, 2026 after the Next.js part was handled another way).
